@@ -1,0 +1,16 @@
+- name: Remove interface description
+  hosts: routers
+  gather_facts: false
+  tasks:
+    - name: Read current interface config
+      cisco.ios.ios_command:
+        commands:
+          - show running-config interface Ethernet0/1
+      register: cfg
+
+    - name: Remove description if present
+      cisco.ios.ios_config:
+        parents: interface Ethernet0/1
+        lines:
+          - no description
+      when: "'description' in cfg.stdout[0]"

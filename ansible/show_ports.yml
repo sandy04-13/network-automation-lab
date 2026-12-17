@@ -1,0 +1,13 @@
+- name: Show interface status
+  hosts: routers
+  gather_facts: false
+  tasks:
+    - name: Run show ip interface brief
+      cisco.ios.ios_command:
+        commands:
+          - show ip interface brief
+      register: result
+
+    - name: Print result
+      ansible.builtin.debug:
+        var: result.stdout_lines
