@@ -10,7 +10,10 @@ Python scripts that automate routine tasks on Cisco IOS routers using
 | `test.py` | Connects to one router and prints `show ip interface brief` |
 | `backup_all.py` | Saves the running-config of several routers to timestamped `.txt` files |
 | `check_port.py` | Lists interfaces that should be up but are down, and reports unreachable devices |
-
+| `parse_ports.py` | Parses `show ip interface brief` into structured data with TextFSM |
+| `export_ports.py` | Collects interface status from several routers into a CSV file |
+| `push_config.py` | Pushes an interface description to several routers (lab only) |
+| `rollback_config.py` | Reverts the change made by `push_config.py` |
 ## Requirements
 
 - Python 3.12
