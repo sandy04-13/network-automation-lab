@@ -26,4 +26,4 @@ for ip in devices:
     except NetmikoAuthenticationException:
         print(f"[SAI TÀI KHOẢN] {ip}: kiểm tra username hoặc mật khẩu")
     except Exception as e:
-        print(f"[LỖI] {ip}: {type(e).__name__}")
+        print(f"[LỖI] {ip}: {type(e).__name__}")#thử git
